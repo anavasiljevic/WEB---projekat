@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Početna";
+}
+
+<section class="hero-home mb-5">
+    <div class="hero-home-content">
+        <span class="hero-eyebrow">Prirodna nega · Lice &amp; Kosa</span>
+        <h1 class="hero-title">Otkrij svoj <em>glow</em>.</h1>
+        <p class="hero-text">Kreme, serumi, šamponi i maske za svaki tip kože i kose, sve na jednom mestu.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg">Pogledaj proizvode</a>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4">
+    <div class="text-center mb-4">
+        <span class="hero-eyebrow">Kategorije</span>
+        <h2 class="section-title">Šta danas tražiš?</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <a asp-controller="Products" asp-action="Index" asp-route-category="Lice" class="category-tile category-face">
+                <div>
+                    <h3>Nega lica</h3>
+                    <p>Kreme, serumi i proizvodi za čišćenje</p>
+                    <span class="category-link">Istraži →</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a asp-controller="Products" asp-action="Index" asp-route-category="Kosa" class="category-tile category-hair">
+                <div>
+                    <h3>Nega kose</h3>
+                    <p>Šamponi, regeneratori i maske</p>
+                    <span class="category-link">Istraži →</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>

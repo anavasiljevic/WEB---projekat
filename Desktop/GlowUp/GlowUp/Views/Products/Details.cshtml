@@ -1,0 +1,31 @@
+﻿@model GlowUp.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="mb-4">
+    <a asp-controller="Products" asp-action="Index" class="text-decoration-none">← Nazad na proizvode</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <span class="badge bg-primary mb-3">@Model.Category</span>
+        <h2>@Model.Name</h2>
+        <p class="text-muted mt-3">@Model.Description</p>
+        <hr />
+        <h3 class="text-primary">@Model.Price.ToString("N0") RSD</h3>
+
+        @if (Model.StockQuantity > 0)
+        {
+            <p class="text-primary">Dostupno: @Model.StockQuantity</p>
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <button type="submit" class="btn btn-primary">Dodaj u korpu</button>
+            </form>
+        }
+        else
+        {
+            <p class="text-danger">Trenutno nema na stanju</p>
+        }
+    </div>
+</div>
