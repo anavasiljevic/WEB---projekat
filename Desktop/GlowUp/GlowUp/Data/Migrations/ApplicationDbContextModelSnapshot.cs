@@ -48,6 +48,13 @@ namespace GlowUp.Data.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("FulfillmentStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasDefaultValue("New");
+
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasMaxLength(120)
@@ -155,7 +162,7 @@ namespace GlowUp.Data.Migrations
                             Category = "Lice",
                             Description = "Lagana dnevna krema sa hijaluronskom kiselinom, za sve tipove kože.",
                             Name = "Hidratantna krema za lice",
-                            Price = 4550m,
+                            Price = 1490m,
                             StockQuantity = 40
                         },
                         new
@@ -173,7 +180,7 @@ namespace GlowUp.Data.Migrations
                             Category = "Lice",
                             Description = "Nežan gel za svakodnevno čišćenje lica, bez parfema.",
                             Name = "Gel za umivanje",
-                            Price = 2350m,
+                            Price = 990m,
                             StockQuantity = 60
                         },
                         new
@@ -182,7 +189,7 @@ namespace GlowUp.Data.Migrations
                             Category = "Kosa",
                             Description = "Šampon sa arganovim uljem za hidrataciju i sjaj kose.",
                             Name = "Šampon za suvu kosu",
-                            Price = 2600m,
+                            Price = 890m,
                             StockQuantity = 50
                         },
                         new
@@ -191,7 +198,7 @@ namespace GlowUp.Data.Migrations
                             Category = "Kosa",
                             Description = "Regenerator koji olakšava raščešljavanje i neguje vrhove.",
                             Name = "Regenerator za kosu",
-                            Price = 1950m,
+                            Price = 950m,
                             StockQuantity = 45
                         },
                         new
@@ -200,7 +207,7 @@ namespace GlowUp.Data.Migrations
                             Category = "Kosa",
                             Description = "Intenzivna nega sa keratinom, jednom nedeljno.",
                             Name = "Maska za oštećenu kosu",
-                            Price = 2990m,
+                            Price = 1690m,
                             StockQuantity = 20
                         });
                 });

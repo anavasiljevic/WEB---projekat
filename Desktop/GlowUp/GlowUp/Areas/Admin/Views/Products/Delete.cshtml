@@ -1,0 +1,18 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Obriši proizvod";
+}
+<partial name="_AdminNav" />
+<div style="max-width: 760px">
+    <h1 class="section-title">Obriši proizvod</h1>
+    <div class="card mt-3">
+        <div class="card-body p-4">
+            <p class="mb-1">Da li sigurno želiš da obrišeš proizvod <strong>@Model.Name</strong>?</p>
+            <p class="text-muted small">@Model.Category · @Model.Price.ToString("N0") RSD · na stanju: @Model.StockQuantity</p>
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Da, obriši</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Odustani</a>
+            </form>
+        </div>
+    </div>
+</div>

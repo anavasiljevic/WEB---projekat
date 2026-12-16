@@ -7,6 +7,7 @@ namespace GlowUp.Models
         public int Id { get; set; }
         [Required, StringLength(450)] public string UserId { get; set; } = "";
         [Required, StringLength(30)] public string Status { get; set; } = "Pending";
+        [Required, StringLength(30)] public string FulfillmentStatus { get; set; } = "New";
         [StringLength(255)] public string? StripeSessionId { get; set; }
         [Required, StringLength(120)] public string FullName { get; set; } = "";
         [Required, StringLength(200)] public string AddressLine { get; set; } = "";

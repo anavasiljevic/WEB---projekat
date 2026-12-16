@@ -1,0 +1,14 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Dodaj proizvod";
+}
+<partial name="_AdminNav" />
+<div style="max-width: 760px">
+    <h1 class="section-title mb-3">Dodaj proizvod</h1>
+    <form asp-action="Create" method="post" class="card card-body p-4">
+        <partial name="_ProductForm" model="Model" />
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

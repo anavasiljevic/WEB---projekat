@@ -1,0 +1,26 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Detalji proizvoda";
+}
+<partial name="_AdminNav" />
+<div style="max-width: 760px">
+    <div class="card">
+        <div class="card-body p-4">
+            <span class="badge bg-primary mb-3">@Model.Category</span>
+            <h1 class="section-title">@Model.Name</h1>
+            <dl class="row mt-3 mb-4">
+                <dt class="col-sm-3">Opis</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+                <dt class="col-sm-3">Cena</dt>
+                <dd class="col-sm-9">@Model.Price.ToString("N2") RSD</dd>
+                <dt class="col-sm-3">Na stanju</dt>
+                <dd class="col-sm-9">@Model.StockQuantity</dd>
+            </dl>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Izmeni</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Obriši</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Nazad</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -25,6 +25,12 @@ namespace GlowUp.Data
             builder.Entity<OrderItem>().HasOne(i => i.Order).WithMany(o => o.Items)
                 .HasForeignKey(i => i.OrderId).OnDelete(DeleteBehavior.Cascade);
 
+            // NOVO: status isporuke, postojece porudzbine dobijaju "New"
+            builder.Entity<Order>()
+                .Property(o => o.FulfillmentStatus)
+                .HasMaxLength(30)
+                .HasDefaultValue("New");
+
             // Pocetni proizvodi - kategorije "Lice" i "Kosa"
             builder.Entity<Product>().HasData(
                 new Product
@@ -32,7 +38,7 @@ namespace GlowUp.Data
                     Id = 1,
                     Name = "Hidratantna krema za lice",
                     Category = "Lice",
-                    Price = 4550,
+                    Price = 1490,
                     Description = "Lagana dnevna krema sa hijaluronskom kiselinom, za sve tipove kože.",
                     StockQuantity = 40
                 },
@@ -50,7 +56,7 @@ namespace GlowUp.Data
                     Id = 3,
                     Name = "Gel za umivanje",
                     Category = "Lice",
-                    Price = 2350,
+                    Price = 990,
                     Description = "Nežan gel za svakodnevno čišćenje lica, bez parfema.",
                     StockQuantity = 60
                 },
@@ -59,7 +65,7 @@ namespace GlowUp.Data
                     Id = 4,
                     Name = "Šampon za suvu kosu",
                     Category = "Kosa",
-                    Price = 2600,
+                    Price = 890,
                     Description = "Šampon sa arganovim uljem za hidrataciju i sjaj kose.",
                     StockQuantity = 50
                 },
@@ -68,7 +74,7 @@ namespace GlowUp.Data
                     Id = 5,
                     Name = "Regenerator za kosu",
                     Category = "Kosa",
-                    Price = 1950,
+                    Price = 950,
                     Description = "Regenerator koji olakšava raščešljavanje i neguje vrhove.",
                     StockQuantity = 45
                 },
@@ -77,7 +83,7 @@ namespace GlowUp.Data
                     Id = 6,
                     Name = "Maska za oštećenu kosu",
                     Category = "Kosa",
-                    Price = 2990,
+                    Price = 1690,
                     Description = "Intenzivna nega sa keratinom, jednom nedeljno.",
                     StockQuantity = 20
                 }

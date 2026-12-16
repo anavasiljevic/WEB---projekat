@@ -1,0 +1,69 @@
+﻿@model Order
+@{
+    ViewData["Title"] = $"Porudžbina #{Model.Id}";
+    var email = ViewBag.Email as string;
+}
+<partial name="_AdminNav" />
+<div style="max-width: 860px">
+    <h1 class="section-title">Porudžbina #@Model.Id</h1>
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <div class="card mt-3 mb-4">
+        <div class="card-body p-4">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Kupac</dt>
+                <dd class="col-sm-9">@(email ?? Model.UserId)</dd>
+                <dt class="col-sm-3">Datum</dt>
+                <dd class="col-sm-9">@Model.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy. HH:mm")</dd>
+                <dt class="col-sm-3">Uplata (Stripe)</dt>
+                <dd class="col-sm-9"><span class="badge @StatusLabels.PaymentBadge(Model.Status)">@StatusLabels.Payment(Model.Status)</span></dd>
+                <dt class="col-sm-3">Isporuka</dt>
+                <dd class="col-sm-9">@StatusLabels.Fulfillment(Model.FulfillmentStatus)</dd>
+                <dt class="col-sm-3">Adresa</dt>
+                <dd class="col-sm-9">@Model.FullName, @Model.AddressLine, @Model.PostalCode @Model.City, @Model.CountryCode</dd>
+                <dt class="col-sm-3">Ukupno</dt>
+                <dd class="col-sm-9 fw-semibold">@Model.Total.ToString("N2") RSD</dd>
+            </dl>
+        </div>
+    </div>
+
+    <h2 class="h5 mb-3">Stavke</h2>
+    <ul class="list-group mb-4">
+        @foreach (var item in Model.Items)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@item.ProductName × @item.Quantity</span>
+                <span>@((item.UnitPrice * item.Quantity).ToString("N2")) RSD</span>
+            </li>
+        }
+    </ul>
+
+    @if (Model.Status == "Paid")
+    {
+        <form asp-action="UpdateFulfillment" method="post" class="d-flex flex-wrap gap-2 align-items-end mb-4">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div>
+                <label for="fulfillmentStatus" class="form-label">Novi status isporuke</label>
+                <select id="fulfillmentStatus" name="fulfillmentStatus" class="form-select">
+                    @foreach (var status in GlowUp.Areas.Admin.Controllers.OrdersController.FulfillmentStatuses)
+                    {
+                        <option value="@status" selected="@(status == Model.FulfillmentStatus)">@StatusLabels.Fulfillment(status)</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Sačuvaj status</button>
+        </form>
+    }
+    else
+    {
+        <p class="text-muted">Status isporuke može da se menja tek kada Stripe potvrdi uplatu.</p>
+    }
+    <a asp-action="Index" class="btn btn-outline-secondary">Nazad na porudžbine</a>
+</div>

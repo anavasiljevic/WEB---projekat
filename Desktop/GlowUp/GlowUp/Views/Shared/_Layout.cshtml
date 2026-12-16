@@ -32,6 +32,12 @@
                     </ul>
                     <ul class="navbar-nav align-items-lg-center">
                         <li class="nav-item"><a class="nav-link nav-cart" asp-area="" asp-controller="Cart" asp-action="Index">Korpa</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Administracija</a>
+                            </li>
+                        }
                         <partial name="_LoginPartial" />
                     </ul>
                 </div>

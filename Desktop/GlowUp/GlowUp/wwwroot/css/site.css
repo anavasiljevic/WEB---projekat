@@ -485,3 +485,20 @@ h1, h2, h3, h4, h5, .card-title, .section-title {
         padding: 2rem;
     }
 }
+
+/* Admin */
+.admin-nav {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0e2e6;
+}
+
+.admin-stat .display-6 {
+    font-family: 'Playfair Display', serif;
+    color: var(--glow-rose);
+}
+
+.table thead th {
+    font-weight: 500;
+    color: #6d5a61;
+    border-bottom-color: #f0e2e6;
+}
