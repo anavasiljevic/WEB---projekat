@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GlowUp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a2cb97f676044e4ea363fcf998bc0f952d0b3ffc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b535e6ceeb7220118efbe00f907fc5f1ea34e961")]
 [assembly: System.Reflection.AssemblyProductAttribute("GlowUp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GlowUp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

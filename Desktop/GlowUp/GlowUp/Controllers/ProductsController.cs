@@ -1,6 +1,7 @@
 ﻿using GlowUp.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace GlowUp.Controllers
 {
@@ -32,8 +33,18 @@ namespace GlowUp.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            var product = await _context.Products.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
-            return product == null ? NotFound() : View(product);
+            var product = await _context.Products
+                .AsNoTracking()
+                .Include(p => p.Reviews.OrderByDescending(r => r.CreatedAtUtc))
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            if (product == null) return NotFound();
+
+            // Recenzija prijavljenog korisnika (ako je već napisao)
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            ViewBag.MyReview = userId == null ? null : product.Reviews.FirstOrDefault(r => r.UserId == userId);
+
+            return View(product);
         }
     }
 }

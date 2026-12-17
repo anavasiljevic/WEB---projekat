@@ -309,4 +309,4 @@ C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\obj\Debug\net10.0\GlowUp.pdb
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\obj\Debug\net10.0\GlowUp.genruntimeconfig.cache
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\obj\Debug\net10.0\ref\GlowUp.dll
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\obj\Debug\net10.0\GlowUp.sourcelink.json
-C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\obj\Debug\net10.0\compressed\y3zlg5cxbq-{0}-i6bffg9m87-i6bffg9m87.gz
+C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\obj\Debug\net10.0\compressed\y3zlg5cxbq-{0}-01682rkeag-01682rkeag.gz

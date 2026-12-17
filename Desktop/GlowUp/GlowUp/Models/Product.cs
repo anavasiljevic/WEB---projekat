@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace GlowUp.Models
 {
@@ -12,5 +13,6 @@ namespace GlowUp.Models
         [Range(0, 1000000)] public int StockQuantity { get; set; }
         [StringLength(300)] public string? ImageUrl { get; set; }
         [StringLength(1000)] public string? HowToUse { get; set; }
+        [ValidateNever] public List<Review> Reviews { get; set; } = new();
     }
 }

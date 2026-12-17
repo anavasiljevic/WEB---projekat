@@ -1,6 +1,8 @@
 ﻿@model GlowUp.Models.Product
 @{
     ViewData["Title"] = Model.Name;
+    var myReview = ViewBag.MyReview as GlowUp.Models.Review;
+    var avg = Model.Reviews.Any() ? Model.Reviews.Average(r => r.Rating) : 0;
 }
 
 <div class="mb-4">
@@ -54,3 +56,90 @@
         </div>
     </div>
 </div>
+<section id="recenzije" class="reviews mt-5">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+        <h3 class="mb-0">Recenzije</h3>
+        @if (Model.Reviews.Any())
+        {
+            <span class="stars">@(new string('★', (int)Math.Round(avg)))<span class="stars-empty">@(new string('★', 5 - (int)Math.Round(avg)))</span></span>
+            <span class="text-muted">@avg.ToString("0.0") / 5 · @Model.Reviews.Count recenzija</span>
+        }
+    </div>
+
+    @if (TempData["ReviewSuccess"] is string ok)
+    {
+        <div class="alert alert-success">@ok</div>
+    }
+    @if (TempData["ReviewError"] is string err)
+    {
+        <div class="alert alert-danger">@err</div>
+    }
+
+    @* Forma - samo za prijavljene *@
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="review-form card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h5 class="mb-3">@(myReview == null ? "Napiši recenziju" : "Izmeni svoju recenziju")</h5>
+                <form asp-controller="Reviews" asp-action="Save" method="post">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+
+                    <label class="form-label d-block">Ocena</label>
+                    <div class="star-input mb-3">
+                        @for (int i = 5; i >= 1; i--)
+                        {
+                            <input type="radio" id="star@(i)" name="rating" value="@i" checked="@(myReview?.Rating == i)" required />
+                            <label for="star@(i)" title="@i od 5">★</label>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">Komentar</label>
+                        <textarea id="comment" name="comment" class="form-control" rows="3" maxlength="1000" required
+                                  placeholder="Kako ti se dopao proizvod?">@myReview?.Comment</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Sačuvaj recenziju</button>
+                </form>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">
+            <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@($"/Products/Details/{Model.Id}#recenzije")">Prijavi se</a>
+            da bi ostavila recenziju.
+        </p>
+    }
+
+    @* Lista recenzija *@
+    @if (!Model.Reviews.Any())
+    {
+        <p class="text-muted">Ovaj proizvod još nema recenzija. Budi prva!</p>
+    }
+    else
+    {
+        foreach (var r in Model.Reviews)
+        {
+            var canDelete = r.UserId == myReview?.UserId || User.IsInRole("Admin");
+            <div class="review-item">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <strong>@(r.UserName.Split('@')[0])</strong>
+                        <span class="stars ms-2">@(new string('★', r.Rating))<span class="stars-empty">@(new string('★', 5 - r.Rating))</span></span>
+                    </div>
+                    <small class="text-muted">@r.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy.")</small>
+                </div>
+                <p class="mb-0 mt-2">@r.Comment</p>
+
+                @if (canDelete)
+                {
+                    <form asp-controller="Reviews" asp-action="Delete" asp-route-id="@r.Id" method="post" class="mt-2"
+                          onsubmit="return confirm('Obrisati recenziju?');">
+                        <button type="submit" class="btn btn-link btn-sm text-danger p-0">Obriši</button>
+                    </form>
+                }
+            </div>
+        }
+    }
+</section>

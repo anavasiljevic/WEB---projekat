@@ -14,6 +14,7 @@ namespace GlowUp.Data
         public DbSet<Product> Products => Set<Product>();
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+        public DbSet<Review> Reviews => Set<Review>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -30,6 +31,17 @@ namespace GlowUp.Data
                 .Property(o => o.FulfillmentStatus)
                 .HasMaxLength(30)
                 .HasDefaultValue("New");
+
+            builder.Entity<Review>()
+                .HasOne(r => r.Product)
+                .WithMany(p => p.Reviews)
+                .HasForeignKey(r => r.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Jedan korisnik = jedna recenzija po proizvodu
+            builder.Entity<Review>()
+                .HasIndex(r => new { r.ProductId, r.UserId })
+                .IsUnique();
 
             // Pocetni proizvodi - kategorije "Lice" i "Kosa"
             builder.Entity<Product>().HasData(

@@ -587,3 +587,48 @@ h1, h2, h3, h4, h5, .card-title, .section-title {
         margin-bottom: .35rem;
         line-height: 1.6;
     }
+/* Recenzije */
+.stars {
+    color: #d98ba0;
+    letter-spacing: 2px;
+}
+
+.stars-empty {
+    color: #ead3d9;
+}
+
+.review-item {
+    background: #fff;
+    border: 1px solid #f1e1e5;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    margin-bottom: .75rem;
+}
+
+/* Biranje zvezdica u formi */
+.star-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: .2rem;
+}
+
+    .star-input input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .star-input label {
+        font-size: 2rem;
+        line-height: 1;
+        color: #ead3d9;
+        cursor: pointer;
+        transition: color .15s;
+    }
+
+        .star-input input:checked ~ label,
+        .star-input label:hover,
+        .star-input label:hover ~ label {
+            color: #d98ba0;
+        }
