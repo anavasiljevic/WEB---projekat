@@ -15,8 +15,20 @@
 </div>
 <div class="mb-3">
     <label asp-for="Description" class="form-label">Opis</label>
-    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="HowToUse" class="form-label">Kako se koristi</label>
+    <textarea asp-for="HowToUse" class="form-control" rows="5"
+              placeholder="Svaki korak u novi red"></textarea>
+    <div class="form-text">Svaki korak piši u novom redu, a na sajtu se prikazuju kao numerisana lista.</div>
+    <span asp-validation-for="HowToUse" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ImageUrl" class="form-label">Putanja slike</label>
+    <input asp-for="ImageUrl" class="form-control" placeholder="/images/products/ime-slike.jpg" />
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
 </div>
 <div class="row">
     <div class="col-md-6 mb-3">

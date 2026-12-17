@@ -10,13 +10,22 @@ namespace GlowUp.Controllers
 
         public ProductsController(ApplicationDbContext context) => _context = context;
 
-        public async Task<IActionResult> Index(string? category)
+        public async Task<IActionResult> Index(string? category, string? search)
         {
             var query = _context.Products.AsNoTracking();
+
             if (!string.IsNullOrWhiteSpace(category))
                 query = query.Where(p => p.Category == category);
 
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var term = search.Trim();
+                query = query.Where(p => p.Name.Contains(term) || p.Description.Contains(term));
+            }
+
             ViewBag.Category = category;
+            ViewBag.Search = search;
+
             var products = await query.OrderBy(p => p.Name).ToListAsync();
             return View(products);
         }

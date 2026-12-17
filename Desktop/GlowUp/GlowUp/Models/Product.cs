@@ -10,5 +10,7 @@ namespace GlowUp.Models
         [Range(typeof(decimal), "0.01", "999999.99")] public decimal Price { get; set; }
         [Required, StringLength(2000)] public string Description { get; set; } = "";
         [Range(0, 1000000)] public int StockQuantity { get; set; }
+        [StringLength(300)] public string? ImageUrl { get; set; }
+        [StringLength(1000)] public string? HowToUse { get; set; }
     }
 }

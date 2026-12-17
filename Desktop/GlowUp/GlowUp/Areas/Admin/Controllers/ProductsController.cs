@@ -79,6 +79,8 @@ namespace GlowUp.Areas.Admin.Controllers
             product.Description = input.Description;
             product.Price = input.Price;
             product.StockQuantity = input.StockQuantity;
+            product.ImageUrl = input.ImageUrl;
+            product.HowToUse = input.HowToUse;
             await _context.SaveChangesAsync();
             TempData["Success"] = "Proizvod je izmenjen.";
             return RedirectToAction(nameof(Index));

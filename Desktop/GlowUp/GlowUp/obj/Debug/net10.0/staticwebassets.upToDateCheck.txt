@@ -1,5 +1,18 @@
 wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\images\hero.jpg
+wwwroot\images\products\gel-za-umivanje.jpg
+wwwroot\images\products\glina-masna-kosa.jpg
+wwwroot\images\products\krema-lice.jpg
+wwwroot\images\products\krema-oci.jpg
+wwwroot\images\products\maska-kosa.jpg
+wwwroot\images\products\maska-lice.jpg
+wwwroot\images\products\regenerator-kosa.jpg
+wwwroot\images\products\sampon-suva-kosa.jpg
+wwwroot\images\products\serum-vitamin-c.jpg
+wwwroot\images\products\sprej-toplota.jpg
+wwwroot\images\products\tonik-ruza.jpg
+wwwroot\images\products\ulje-kosa.jpg
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -61,7 +74,6 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\images\hero.jpg
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\wwwroot\css\site.css
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\wwwroot\favicon.ico
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\wwwroot\js\site.js

@@ -139,6 +139,14 @@ namespace GlowUp.Data.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<string>("HowToUse")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -160,16 +168,20 @@ namespace GlowUp.Data.Migrations
                         {
                             Id = 1,
                             Category = "Lice",
-                            Description = "Lagana dnevna krema sa hijaluronskom kiselinom, za sve tipove kože.",
+                            Description = "Lagana dnevna krema sa hijaluronskom kiselinom i aloe verom koja koži vraća vlagu i elastičnost. Brzo se upija, ne ostavlja mastan sloj i odlična je podloga za šminku. Pogodna je za sve tipove kože, uključujući osetljivu.",
+                            HowToUse = "Nanesi ujutru i uveče na očišćeno lice i vrat.\nUtapkaj vrhovima prstiju kružnim pokretima dok se krema ne upije.\nPreko dana je kombinuj sa kremom sa SPF zaštitom.",
+                            ImageUrl = "/images/products/krema-lice.jpg",
                             Name = "Hidratantna krema za lice",
-                            Price = 1490m,
+                            Price = 4490m,
                             StockQuantity = 40
                         },
                         new
                         {
                             Id = 2,
                             Category = "Lice",
-                            Description = "Serum za ujednačen ten i blistav izgled kože.",
+                            Description = "Koncentrisani serum sa 10% vitamina C koji posvetljuje ten, ublažava tamne fleke i daje koži zdrav sjaj. Antioksidansi štite kožu od uticaja zagađenja i sunca. Lagana tekstura se brzo upija.",
+                            HowToUse = "Ujutru nanesi 3–4 kapi na očišćeno i tonirano lice.\nNežno utapkaj po celom licu, izbegavajući predeo oko očiju.\nSačekaj minut, pa nanesi hidratantnu kremu i SPF zaštitu.",
+                            ImageUrl = "/images/products/serum-vitamin-c.jpg",
                             Name = "Serum sa vitaminom C",
                             Price = 2290m,
                             StockQuantity = 25
@@ -178,37 +190,111 @@ namespace GlowUp.Data.Migrations
                         {
                             Id = 3,
                             Category = "Lice",
-                            Description = "Nežan gel za svakodnevno čišćenje lica, bez parfema.",
+                            Description = "Nežan gel bez parfema koji uklanja nečistoće, višak sebuma i ostatke šminke, a ne isušuje kožu. Sadrži pantenol koji umiruje kožu. Pogodan je za svakodnevnu upotrebu, i za osetljivu kožu.",
+                            HowToUse = "Pokvasi lice mlakom vodom.\nUtrljaj malu količinu gela među dlanovima i masiraj lice 30–60 sekundi.\nIsperi vodom i lice nežno osuši peškirom.\nKoristi ujutru i uveče.",
+                            ImageUrl = "/images/products/gel-za-umivanje.jpg",
                             Name = "Gel za umivanje",
-                            Price = 990m,
+                            Price = 1990m,
                             StockQuantity = 60
                         },
                         new
                         {
                             Id = 4,
                             Category = "Kosa",
-                            Description = "Šampon sa arganovim uljem za hidrataciju i sjaj kose.",
+                            Description = "Hranljivi šampon sa arganovim uljem i proteinima svile koji nežno čisti i vraća vlagu suvoj i krutoj kosi. Kosa posle pranja postaje mekša, sjajnija i lakša za raščešljavanje. Ne sadrži sulfate.",
+                            HowToUse = "Nanesi na dobro pokvašenu kosu.\nUmasiraj u kožu glave dok se ne napravi pena.\nIsperi mlakom vodom, a po potrebi ponovi.\nZa najbolji rezultat posle koristi Regenerator za kosu.",
+                            ImageUrl = "/images/products/sampon-suva-kosa.jpg",
                             Name = "Šampon za suvu kosu",
-                            Price = 890m,
+                            Price = 2090m,
                             StockQuantity = 50
                         },
                         new
                         {
                             Id = 5,
                             Category = "Kosa",
-                            Description = "Regenerator koji olakšava raščešljavanje i neguje vrhove.",
+                            Description = "Regenerator sa šea puterom koji zatvara krljušti vlasi, olakšava raščešljavanje i neguje oštećene vrhove. Ne otežava kosu, a daje joj mekoću i prijatan miris.",
+                            HowToUse = "Posle pranja šamponom blago iscedi višak vode iz kose.\nNanesi regenerator na dužine i vrhove, ne na koren.\nOstavi da deluje 2–3 minuta.\nTemeljno isperi mlakom vodom.",
+                            ImageUrl = "/images/products/regenerator-kosa.jpg",
                             Name = "Regenerator za kosu",
-                            Price = 950m,
+                            Price = 1250m,
                             StockQuantity = 45
                         },
                         new
                         {
                             Id = 6,
                             Category = "Kosa",
-                            Description = "Intenzivna nega sa keratinom, jednom nedeljno.",
+                            Description = "Intenzivna maska sa keratinom i kokosovim uljem za kosu oštećenu farbanjem, peglom i fenom. Obnavlja strukturu vlasi, smanjuje lomljenje i vraća prirodan sjaj već posle prve upotrebe.",
+                            HowToUse = "Posle pranja šamponom nanesi masku na vlažnu kosu, od sredine dužine do vrhova.\nRaščešljaj kosu češljem sa retkim zupcima.\nOstavi da deluje 10–15 minuta.\nIsperi i koristi jednom do dva puta nedeljno.",
+                            ImageUrl = "/images/products/maska-kosa.jpg",
                             Name = "Maska za oštećenu kosu",
                             Price = 1690m,
                             StockQuantity = 20
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Category = "Lice",
+                            Description = "Osvežavajući tonik bez alkohola sa prirodnom ružinom vodicom koji umiruje kožu, sužava pore i vraća koži prirodnu pH ravnotežu. Priprema kožu da bolje upije serum i kremu.",
+                            HowToUse = "Posle umivanja natopi vaticu tonikom.\nNežno prevuci preko lica i vrata, bez trljanja.\nMožeš ga i utapkati dlanovima.\nNastavi sa serumom ili kremom.",
+                            ImageUrl = "/images/products/tonik-ruza.jpg",
+                            Name = "Tonik sa ružinom vodicom",
+                            Price = 1190m,
+                            StockQuantity = 35
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Category = "Lice",
+                            Description = "Lagana krema sa kofeinom i peptidima, namenjena osetljivoj koži oko očiju. Smanjuje otekline i podočnjake, hidrira i ublažava sitne bore. Oftalmološki testirana.",
+                            HowToUse = "Uzmi količinu veličine zrna graška za oba oka.\nDomalim prstom utapkaj kremu ispod oka, od unutrašnjeg ka spoljnom uglu.\nNe nanosi na kapke i ne trljaj.\nKoristi ujutru i uveče.",
+                            ImageUrl = "/images/products/krema-oci.jpg",
+                            Name = "Krema za predeo oko očiju",
+                            Price = 1890m,
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Category = "Kosa",
+                            Description = "Čisto, hladno ceđeno arganovo ulje koje neguje suve vrhove, smanjuje kovrdžanje i daje kosi svilenkast sjaj. Može se koristiti na vlažnoj i suvoj kosi, kao i kao noćna nega.",
+                            HowToUse = "Utrljaj 2–3 kapi ulja među dlanovima.\nRasporedi po dužinama i vrhovima vlažne ili suve kose.\nNe nanosi na koren da kosa ne bi izgledala masno.\nZa dubinsku negu ostavi preko noći i ujutru operi kosu.",
+                            ImageUrl = "/images/products/ulje-kosa.jpg",
+                            Name = "Arganovo ulje za kosu",
+                            Price = 1390m,
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Category = "Kosa",
+                            Description = "Lagani sprej koji štiti kosu od toplote fena, pegle i figaro uvijača do 230°C. Sprečava isušivanje i lomljenje, ne otežava kosu i ne ostavlja lepljiv trag.",
+                            HowToUse = "Pre feniranja ili peglanja dobro protresi bočicu.\nNaprskaj ravnomerno po vlažnoj ili suvoj kosi sa udaljenosti od 20 cm.\nRaščešljaj da se sprej rasporedi po celoj dužini.\nNastavi sa oblikovanjem kose.",
+                            ImageUrl = "/images/products/sprej-toplota.jpg",
+                            Name = "Sprej za zaštitu od toplote",
+                            Price = 1490m,
+                            StockQuantity = 45
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Category = "Lice",
+                            Description = "Nežna maska sa roze kaolin glinom koja dubinski čisti pore, upija višak sebuma i osvežava umoran ten. Pogodna je za mešovitu i osetljivu kožu, jer čisti bez isušivanja. Koža posle upotrebe je mekana i ujednačena.",
+                            HowToUse = "Nanesi ravnomeran sloj na očišćeno, suvo lice, izbegavajući oči i usne.\nOstavi da deluje 10 minuta, dok se maska ne osuši.\nSkini je mlakom vodom kružnim pokretima.\nKoristi jednom do dva puta nedeljno.",
+                            ImageUrl = "/images/products/maska-lice.jpg",
+                            Name = "Maska za lice sa roze glinom",
+                            Price = 1290m,
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Category = "Kosa",
+                            Description = "Tretman sa zelenom glinom za kožu glave koji upija višak sebuma i produžava osećaj sveže, čiste kose. Daje volumen kod korena i umiruje nadraženo teme. Namenjen je kosi koja se brzo masti.",
+                            HowToUse = "Pre pranja nanesi glinu na vlažnu kožu glave, po razdeljcima.\nNežno umasiraj vrhovima prstiju.\nOstavi da deluje 5–10 minuta.\nIsperi, pa operi kosu šamponom.\nKoristi jednom nedeljno.",
+                            ImageUrl = "/images/products/glina-masna-kosa.jpg",
+                            Name = "Glina za masnu kosu",
+                            Price = 1990m,
+                            StockQuantity = 25
                         });
                 });
 
