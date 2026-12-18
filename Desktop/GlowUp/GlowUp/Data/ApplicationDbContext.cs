@@ -15,6 +15,7 @@ namespace GlowUp.Data
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();
         public DbSet<Review> Reviews => Set<Review>();
+        public DbSet<Favorite> Favorites => Set<Favorite>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -41,6 +42,17 @@ namespace GlowUp.Data
             // Jedan korisnik = jedna recenzija po proizvodu
             builder.Entity<Review>()
                 .HasIndex(r => new { r.ProductId, r.UserId })
+                .IsUnique();
+
+            builder.Entity<Favorite>()
+                .HasOne(f => f.Product)
+                .WithMany()
+                .HasForeignKey(f => f.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Isti proizvod ne može dva puta u omiljene istog korisnika
+            builder.Entity<Favorite>()
+                .HasIndex(f => new { f.UserId, f.ProductId })
                 .IsUnique();
 
             // Pocetni proizvodi - kategorije "Lice" i "Kosa"

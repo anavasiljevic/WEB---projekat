@@ -1,0 +1,63 @@
+﻿@model FavoriteStatsViewModel
+@{
+    ViewData["Title"] = "Omiljeni proizvodi";
+    var max = Model.TopProducts.Any() ? Model.TopProducts.Max(p => p.Count) : 1;
+}
+<partial name="_AdminNav" />
+<h1 class="section-title mb-3">Omiljeni proizvodi</h1>
+
+@if (!Model.TopProducts.Any())
+{
+    <div class="card"><div class="card-body p-4 text-muted">Korisnici još nisu dodali nijedan proizvod u omiljene.</div></div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body p-4">
+            <h5 class="mb-3">Najomiljeniji proizvodi</h5>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr><th>#</th><th>Proizvod</th><th>Kategorija</th><th style="width: 40%;">Broj korisnika</th></tr></thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.TopProducts.Count; i++)
+                        {
+                            var p = Model.TopProducts[i];
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td><a asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@p.ProductId">@p.ProductName</a></td>
+                                <td>@p.Category</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="fav-bar"><div class="fav-bar-fill" style="width: @(p.Count * 100 / max)%;"></div></div>
+                                        <strong>♥ @p.Count</strong>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-4">
+            <h5 class="mb-3">Sva dodavanja</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Proizvod</th><th>Korisnik</th><th>Datum</th></tr></thead>
+                    <tbody>
+                        @foreach (var e in Model.Entries)
+                        {
+                            <tr>
+                                <td>@e.ProductName</td>
+                                <td class="text-break">@e.UserEmail</td>
+                                <td class="text-nowrap">@e.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy. HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

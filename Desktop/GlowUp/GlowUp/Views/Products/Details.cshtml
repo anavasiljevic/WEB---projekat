@@ -18,7 +18,10 @@
         <div class="col-md-7">
             <div class="card-body p-4 p-lg-5">
                 <span class="badge bg-primary mb-3">@Model.Category</span>
-                <h2>@Model.Name</h2>
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                    <h2 class="mb-0">@Model.Name</h2>
+                    <partial name="_FavoriteButton" model="(Model.Id, (bool)(ViewBag.IsFavorite ?? false))" />
+                </div>
                 <p class="text-muted mt-3 product-desc">@Model.Description</p>
 
                 @if (!string.IsNullOrWhiteSpace(Model.HowToUse))

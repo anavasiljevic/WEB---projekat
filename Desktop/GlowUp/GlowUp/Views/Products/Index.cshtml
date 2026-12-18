@@ -3,6 +3,7 @@
     ViewData["Title"] = "Proizvodi";
     var category = ViewBag.Category as string;
     var search = ViewBag.Search as string;
+    var favoriteIds = ViewBag.FavoriteIds as HashSet<int> ?? new HashSet<int>();
 }
 
 <div class="mb-4">
@@ -47,6 +48,7 @@
     {
         <div class="col-md-6 col-lg-4">
             <div class="card product-card h-100">
+                <partial name="_FavoriteButton" model="(product.Id, favoriteIds.Contains(product.Id))" />
                 <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="product-img-wrap">
                     <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/hero.jpg" : product.ImageUrl)"
                          alt="@product.Name" class="product-img" />

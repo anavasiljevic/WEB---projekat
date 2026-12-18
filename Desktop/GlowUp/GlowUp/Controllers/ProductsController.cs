@@ -27,6 +27,14 @@ namespace GlowUp.Controllers
             ViewBag.Category = category;
             ViewBag.Search = search;
 
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            ViewBag.FavoriteIds = userId == null
+                ? new HashSet<int>()
+                : (await _context.Favorites
+                        .Where(f => f.UserId == userId)
+                        .Select(f => f.ProductId)
+                        .ToListAsync()).ToHashSet();
+
             var products = await query.OrderBy(p => p.Name).ToListAsync();
             return View(products);
         }
@@ -43,6 +51,9 @@ namespace GlowUp.Controllers
             // Recenzija prijavljenog korisnika (ako je već napisao)
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             ViewBag.MyReview = userId == null ? null : product.Reviews.FirstOrDefault(r => r.UserId == userId);
+
+            ViewBag.IsFavorite = userId != null &&
+            await _context.Favorites.AnyAsync(f => f.UserId == userId && f.ProductId == id);
 
             return View(product);
         }

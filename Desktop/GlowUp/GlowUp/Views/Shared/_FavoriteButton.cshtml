@@ -1,0 +1,25 @@
+﻿@model (int ProductId, bool IsFavorite)
+@{
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+@if (User.IsInRole("Admin"))
+{
+    @* Admin ne dodaje u omiljene - ne prikazuje se ništa *@
+}
+else if (User.Identity?.IsAuthenticated == true)
+{
+    <form asp-controller="Favorites" asp-action="Toggle" method="post" class="fav-form">
+        <input type="hidden" name="productId" value="@Model.ProductId" />
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="fav-btn @(Model.IsFavorite ? "active" : "")"
+                title="@(Model.IsFavorite ? "Ukloni iz omiljenih" : "Dodaj u omiljene")">
+            @(Model.IsFavorite ? "♥" : "♡")
+        </button>
+    </form>
+}
+else
+{
+    <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl"
+       class="fav-btn fav-form" title="Prijavi se da dodaš u omiljene">♡</a>
+}

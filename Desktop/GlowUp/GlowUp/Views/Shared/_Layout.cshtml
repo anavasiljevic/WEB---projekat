@@ -29,8 +29,15 @@
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Products" asp-action="Index">Proizvodi</a></li>
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-category="Lice">Lice</a></li>
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-category="Kosa">Kosa</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="About">O nama</a></li>
                     </ul>
                     <ul class="navbar-nav align-items-lg-center">
+                        @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Favorites" asp-action="Index">♡ Omiljeni</a>
+                            </li>
+                        }
                         <li class="nav-item"><a class="nav-link nav-cart" asp-area="" asp-controller="Cart" asp-action="Index">Korpa</a></li>
                         @if (User.IsInRole("Admin"))
                         {

@@ -1,5 +1,8 @@
-wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\images\about\o-nama-laboratorija.jpg
+wwwroot\images\about\pre-posle-kosa.jpg
+wwwroot\images\about\pre-posle-koza.jpg
+wwwroot\images\about\sastojci.jpg
 wwwroot\images\hero.jpg
 wwwroot\images\products\gel-za-umivanje.jpg
 wwwroot\images\products\glina-masna-kosa.jpg
@@ -74,6 +77,7 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\css\site.css
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\wwwroot\favicon.ico
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\wwwroot\js\site.js
 C:\Users\Ana Vasiljevic\Desktop\GlowUp\GlowUp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
